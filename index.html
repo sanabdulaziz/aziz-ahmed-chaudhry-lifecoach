@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Aziz Ahmed Chaudhry — Life Coach, Educationist & Assistant Professor. Mentorship, career counselling, student motivation, mindset coaching & parenting guidance." />
+<title>Aziz Ahmed Chaudhry — Life Coach & Mentor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Noto+Nastaliq+Urdu:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0b0e17;             /* deep midnight navy */
+    --bg-2:#111527;
+    --gold:#d9a53a;           /* muted brass gold */
+    --gold-2:#e8c876;
+    --teal:#4fb3a1;
+    --ink:#0b0e17;
+    --text:#eef1f8;
+    --muted:#9aa3b8;
+    --card:rgba(255,255,255,.045);
+    --card-bd:rgba(240,180,41,.18);
+    --radius:18px;
+    --maxw:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Outfit',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.65}
+  ::selection{background:var(--gold);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  h1,h2,h3{line-height:1.08;letter-spacing:-0.02em}
+  .serif{font-family:'Playfair Display',serif}
+  .urdu{font-family:'Noto Nastaliq Urdu',serif;direction:rtl;line-height:2.2}
+  section{position:relative;padding:110px 24px;max-width:var(--maxw);margin:0 auto}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.22em;margin-bottom:18px}
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--gold)}
+  .section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.1rem);font-weight:800;margin-bottom:14px}
+  .section-sub{color:var(--muted);max-width:640px;margin-bottom:48px;font-size:1.05rem}
+
+  /* ---------- scroll progress ---------- */
+  #scrollbar{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));z-index:200}
+
+  /* ---------- nav ---------- */
+  header{position:fixed;top:0;left:0;right:0;z-index:150;transition:.3s}
+  header.scrolled{background:rgba(11,14,23,.85);backdrop-filter:blur(14px);border-bottom:1px solid rgba(240,180,41,.12)}
+  nav{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:18px 24px}
+  .logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.02rem}
+  .logo .mark{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#c98a0a);display:grid;place-items:center;color:var(--ink);font-family:'Playfair Display',serif;font-weight:800;font-size:1.05rem;box-shadow:0 0 18px rgba(240,180,41,.4);flex:none}
+  .logo small{display:block;font-weight:500;font-size:.68rem;color:var(--gold);letter-spacing:.18em;text-transform:uppercase}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-size:.92rem;color:var(--muted);font-weight:500;transition:.2s;position:relative}
+  .nav-links a:hover{color:var(--text)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:.25s}
+  .nav-links a:hover::after{width:100%}
+  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.92rem;padding:12px 22px;border-radius:50px;cursor:pointer;border:none;transition:.25s;white-space:nowrap;font-family:inherit}
+  .btn-primary{background:linear-gradient(135deg,var(--gold),#e09b0f);color:var(--ink);box-shadow:0 8px 24px rgba(240,180,41,.28)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(240,180,41,.45)}
+  .btn-ghost{background:transparent;color:var(--text);border:1.5px solid rgba(240,180,41,.4)}
+  .btn-ghost:hover{border-color:var(--gold);background:rgba(240,180,41,.08)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none}
+  .burger span{width:26px;height:2.5px;background:var(--text);border-radius:2px;transition:.3s}
+
+  /* ---------- hero ---------- */
+  #hero{position:relative;min-height:100vh;display:flex;align-items:center;max-width:100%;padding:130px 0 60px;overflow:hidden}
+  #hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(55% 45% at 72% 28%,rgba(217,165,58,.07),transparent 70%),radial-gradient(40% 40% at 18% 78%,rgba(79,179,161,.05),transparent 70%)}
+  .hero-inner{max-width:var(--maxw);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.12fr .88fr;gap:50px;align-items:center;width:100%;position:relative;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(240,180,41,.1);border:1px solid rgba(240,180,41,.32);color:var(--gold);padding:7px 16px;border-radius:50px;font-size:.82rem;font-weight:600;margin-bottom:24px}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 1.6s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(240,180,41,.6)}70%{box-shadow:0 0 0 10px rgba(240,180,41,0)}100%{box-shadow:0 0 0 0 rgba(240,180,41,0)}}
+  #hero h1{font-size:clamp(2.7rem,7vw,5.2rem);font-weight:900;margin-bottom:10px}
+  #hero h1 .grad{background:linear-gradient(120deg,var(--gold-2),var(--gold) 55%,var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-role{font-size:clamp(1.05rem,2.3vw,1.5rem);color:var(--muted);font-weight:500;margin-bottom:6px;min-height:1.7em}
+  .hero-role .type{color:var(--gold);font-weight:700;border-right:2px solid var(--gold);padding-right:3px}
+  .hero-urdu{color:var(--teal);font-size:1.15rem;margin:6px 0 0}
+  .hero-desc{color:var(--muted);max-width:540px;margin:22px 0 32px;font-size:1.07rem}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}
+  .hero-meta .num{font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:800;color:var(--gold);line-height:1}
+  .hero-meta .lbl{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;margin-top:4px}
+
+  /* hero visual */
+  .hero-visual{position:relative;display:flex;justify-content:center}
+  .halo-stage{position:relative;width:min(360px,80vw);aspect-ratio:1}
+  .halo{position:absolute;inset:0;border-radius:50%;background:linear-gradient(135deg,rgba(217,165,58,.55),rgba(217,165,58,.08) 45%,rgba(79,179,161,.3))}
+  .halo::after{content:"";position:absolute;inset:2px;border-radius:50%;background:var(--bg)}
+  .avatar{position:absolute;inset:16px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#233054,#141a30 60%,#0d1122);display:grid;place-items:center;border:1px solid rgba(240,180,41,.25);overflow:hidden}
+  .avatar .initials{font-family:'Playfair Display',serif;font-size:5.2rem;font-weight:800;background:linear-gradient(135deg,var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .avatar .tag{position:absolute;bottom:22%;font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
+  .fbadge{position:absolute;z-index:3;background:rgba(11,14,23,.92);backdrop-filter:blur(8px);border:1px solid rgba(217,165,58,.55);border-radius:12px;padding:11px 15px;animation:floaty 6s ease-in-out infinite;box-shadow:0 12px 26px rgba(0,0,0,.4)}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .fbadge .t{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .fbadge .v{font-weight:700;font-size:.98rem;color:var(--gold)}
+  .fb1{top:-2%;left:-10%;animation-delay:.3s}
+  .fb2{bottom:12%;right:-8%;animation-delay:.9s}
+  .fb3{top:38%;left:-18%;animation-delay:1.5s}
+
+  /* ---------- cards / reveal ---------- */
+  .grid{display:grid;gap:22px}
+  .reveal{opacity:0;transform:translateY(34px);transition:.7s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .card{background:var(--card);border:1px solid var(--card-bd);border-radius:var(--radius);padding:28px;transition:.3s}
+  .card:hover{transform:translateY(-6px);border-color:rgba(240,180,41,.45);box-shadow:0 18px 44px rgba(0,0,0,.35)}
+
+  /* ---------- about / journey ---------- */
+  #about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .timeline{position:relative;padding-left:28px}
+  .timeline::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),var(--teal))}
+  .tl-item{position:relative;padding:0 0 30px 22px}
+  .tl-item::before{content:"";position:absolute;left:-20px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+  .tl-item h3{font-size:1.08rem;margin-bottom:5px}
+  .tl-item p{color:var(--muted);font-size:.95rem}
+  .tl-item .when{font-size:.75rem;color:var(--teal);text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+  .belief{background:linear-gradient(135deg,rgba(240,180,41,.09),rgba(45,212,191,.06));border:1px solid rgba(240,180,41,.25);border-radius:var(--radius);padding:34px}
+  .belief blockquote{font-family:'Playfair Display',serif;font-size:1.45rem;font-style:italic;line-height:1.5;margin-bottom:14px}
+  .belief .who{color:var(--gold);font-weight:600;font-size:.9rem}
+
+  /* ---------- coaching areas ---------- */
+  #coaching .grid{grid-template-columns:repeat(3,1fr)}
+  .area-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:800;font-size:1.05rem;color:var(--gold);background:rgba(217,165,58,.1);border:1px solid rgba(217,165,58,.3);margin-bottom:18px;letter-spacing:.04em}
+  .card h3{font-size:1.14rem;margin-bottom:9px}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* ---------- quiz ---------- */
+  #quiz{max-width:820px}
+  .quiz-box{background:var(--card);border:1px solid var(--card-bd);border-radius:22px;padding:40px;position:relative;overflow:hidden}
+  .quiz-progress{height:6px;border-radius:6px;background:rgba(255,255,255,.08);margin-bottom:30px;overflow:hidden}
+  .quiz-progress b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--teal));transition:.4s;border-radius:6px}
+  .q-step{display:none;animation:fadeUp .45s ease}
+  .q-step.active{display:block}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .q-num{color:var(--teal);font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+  .q-step h3{font-size:1.5rem;margin:10px 0 24px;font-family:'Playfair Display',serif}
+  .q-opts{display:grid;gap:12px}
+  .q-opt{text-align:left;background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.1);border-radius:14px;padding:16px 20px;color:var(--text);font-size:1rem;cursor:pointer;transition:.22s;font-family:inherit}
+  .q-opt:hover{border-color:var(--gold);background:rgba(240,180,41,.08);transform:translateX(6px)}
+  .q-result{display:none;text-align:center;animation:fadeUp .5s ease}
+  .q-result.active{display:block}
+  .q-score{font-family:'Playfair Display',serif;font-size:4rem;font-weight:800;background:linear-gradient(135deg,var(--gold-2),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .q-verdict{font-size:1.35rem;font-weight:700;margin:8px 0 14px}
+  .q-advice{color:var(--muted);max-width:540px;margin:0 auto 26px}
+
+  /* ---------- quote generator ---------- */
+  #daily{max-width:900px;text-align:center}
+  .quote-stage{background:linear-gradient(135deg,rgba(240,180,41,.08),rgba(45,212,191,.05));border:1px solid rgba(240,180,41,.22);border-radius:22px;padding:56px 40px;position:relative}
+  .quote-stage .qmark{font-family:'Playfair Display',serif;font-size:5rem;color:var(--gold);opacity:.35;line-height:0;position:absolute;top:44px;left:36px}
+  #quoteText{font-family:'Playfair Display',serif;font-size:clamp(1.3rem,3vw,1.9rem);font-style:italic;line-height:1.5;min-height:3.2em;transition:opacity .3s}
+  #quoteUrdu{color:var(--teal);font-size:1.2rem;margin-top:14px;min-height:2.2em;transition:opacity .3s}
+  #quoteTag{color:var(--gold);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin-top:18px}
+
+  /* ---------- content hub ---------- */
+  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+  .tab{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);color:var(--muted);padding:10px 22px;border-radius:50px;cursor:pointer;font-weight:600;font-size:.92rem;transition:.25s;font-family:inherit}
+  .tab.active{background:var(--gold);color:var(--ink);border-color:var(--gold);box-shadow:0 6px 18px rgba(240,180,41,.3)}
+  .hub-pane{display:none;animation:fadeUp .4s ease}
+  .hub-pane.active{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .hub-card{background:var(--card);border:1px solid var(--card-bd);border-radius:var(--radius);padding:26px;transition:.3s;display:flex;flex-direction:column;gap:10px}
+  .hub-card:hover{transform:translateY(-6px);border-color:rgba(240,180,41,.5)}
+  .hub-card .plat{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .hub-card h4{font-size:1.06rem}
+  .hub-card p{color:var(--muted);font-size:.9rem;flex:1}
+  .hub-card .go{color:var(--gold);font-weight:600;font-size:.88rem}
+
+  /* ---------- testimonials ---------- */
+  #stories{overflow:hidden}
+  .slider{position:relative;max-width:760px;margin:0 auto}
+  .slide{display:none;text-align:center;animation:fadeUp .5s ease}
+  .slide.active{display:block}
+  .slide .stars-row{color:var(--gold);letter-spacing:4px;font-size:1.1rem;margin-bottom:18px}
+  .slide blockquote{font-family:'Playfair Display',serif;font-size:1.35rem;font-style:italic;line-height:1.55;margin-bottom:22px}
+  .slide .who{color:var(--gold);font-weight:700}
+  .slide .role{color:var(--muted);font-size:.88rem}
+  .dots{display:flex;gap:10px;justify-content:center;margin-top:30px}
+  .dot{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.18);border:none;cursor:pointer;transition:.25s;padding:0}
+  .dot.active{background:var(--gold);transform:scale(1.3);box-shadow:0 0 10px rgba(240,180,41,.5)}
+
+  /* ---------- faq ---------- */
+  #faq{max-width:820px}
+  .faq-item{border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:14px;overflow:hidden;background:var(--card);transition:.3s}
+  .faq-item.open{border-color:rgba(240,180,41,.4)}
+  .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;background:none;border:none;color:var(--text);font-size:1.02rem;font-weight:600;cursor:pointer;text-align:left;font-family:inherit}
+  .faq-q .chev{color:var(--gold);transition:.3s;font-size:1.2rem;flex:none}
+  .faq-item.open .chev{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a p{padding:0 24px 20px;color:var(--muted);font-size:.96rem}
+
+  /* ---------- contact ---------- */
+  #contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+  .form{display:grid;gap:16px}
+  .form label{font-size:.85rem;font-weight:600;color:var(--muted)}
+  .form input,.form select,.form textarea{width:100%;background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 16px;color:var(--text);font-family:inherit;font-size:.96rem;transition:.25s;margin-top:6px}
+  .form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,180,41,.15)}
+  .form select option{background:var(--bg-2)}
+  .sess-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+  .sess-card{background:rgba(255,255,255,.04);border:1.5px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 12px;cursor:pointer;text-align:center;transition:.22s}
+  .sess-card:hover{border-color:rgba(240,180,41,.5);transform:translateY(-3px)}
+  .sess-card.sel{border-color:var(--gold);background:rgba(240,180,41,.1);box-shadow:0 0 0 3px rgba(240,180,41,.14)}
+  .sess-card .ico{font-size:1.45rem}
+  .sess-card .nm{font-weight:700;font-size:.9rem;margin-top:6px;line-height:1.3}
+  .sess-card .dur{color:var(--muted);font-size:.76rem;margin-top:3px}
+  .sess-card.sel .dur{color:var(--gold)}
+  .slots{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+  .slot{background:rgba(255,255,255,.05);border:1.5px solid rgba(255,255,255,.12);border-radius:50px;color:var(--text);padding:9px 16px;font-size:.88rem;cursor:pointer;transition:.2s;font-family:inherit}
+  .slot:hover{border-color:var(--gold)}
+  .slot.sel{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:700;box-shadow:0 4px 14px rgba(240,180,41,.3)}
+  .form input[type=date]{color-scheme:dark}
+  .book-note{font-size:.82rem;color:var(--muted);text-align:center}
+  @media(max-width:640px){.sess-grid{grid-template-columns:1fr}}
+  .contact-card{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+  .contact-card .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(240,180,41,.12);border:1px solid rgba(240,180,41,.3);font-size:1.25rem;flex:none}
+  .contact-card .t{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
+  .contact-card .v{font-weight:600}
+
+  footer{border-top:1px solid rgba(255,255,255,.08);padding:36px 24px;text-align:center;color:var(--muted);font-size:.88rem}
+  footer .urdu{font-size:1.05rem;color:var(--gold);margin-bottom:8px}
+
+  #toTop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;background:var(--gold);color:var(--ink);border:none;font-size:1.2rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;z-index:180;box-shadow:0 10px 26px rgba(240,180,41,.35)}
+  #toTop.show{opacity:1;pointer-events:auto}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:940px){
+    .hero-inner,#about .wrap,#contact .wrap{grid-template-columns:1fr}
+    .hero-visual{order:-1}
+    .halo-stage{width:min(280px,70vw)}
+    #coaching .grid,.hub-pane.active{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:640px){
+    .nav-links{position:fixed;inset:0 0 auto 0;top:70px;background:rgba(11,14,23,.97);backdrop-filter:blur(16px);flex-direction:column;padding:30px;gap:22px;transform:translateY(-130%);transition:.35s;border-bottom:1px solid rgba(240,180,41,.15)}
+    .nav-links.open{transform:none}
+    .burger{display:flex}
+    #coaching .grid,.hub-pane.active{grid-template-columns:1fr}
+    section{padding:80px 20px}
+    .quiz-box{padding:28px 22px}
+    .fb3{display:none}
+  }
+</style>
+</head>
+<body>
+
+<div id="scrollbar"></div>
+
+<!-- ================= NAV ================= -->
+<header id="header">
+  <nav>
+    <a class="logo" href="#hero">
+      <span class="mark">A</span>
+      <span>Aziz Ahmed Chaudhry<small>Life Coach · Educationist</small></span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#coaching">Coaching</a>
+      <a href="#quiz">Clarity Quiz</a>
+      <a href="#hub">Content</a>
+      <a href="#stories">Stories</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" class="btn btn-primary" style="padding:10px 20px">Book a Session</a>
+    </div>
+    <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<div id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="pill"><span class="live-dot"></span> Guiding students & families since 2010</span>
+      <h1>Life is a subject.<br /><span class="grad">Let's study it together.</span></h1>
+      <div class="hero-role">I'm Aziz — <span class="type" id="typeText"></span></div>
+      <div class="hero-urdu urdu">زندگی بدلنے کا سفر، ایک قدم سے شروع ہوتا ہے</div>
+      <p class="hero-desc">
+        Assistant Professor by day, life coach always. Formal education never taught us how to
+        handle real life — careers, emotions, relationships, parenting. That's exactly what I teach.
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#contact">Book a Session</a>
+        <a class="btn btn-ghost" href="#quiz">Take the Clarity Quiz</a>
+      </div>
+      <div class="hero-meta">
+        <div><div class="num" data-count="15">0</div><div class="lbl">Years Teaching</div></div>
+        <div><div class="num" data-count="5000">0</div><div class="lbl">Students Mentored</div></div>
+        <div><div class="num" data-count="4">0</div><div class="lbl">Platforms</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="halo-stage">
+        <div class="halo"></div>
+        <div class="avatar">
+          <span class="initials">AAC</span>
+          <span class="tag">Mentor · Coach</span>
+        </div>
+        <div class="fbadge fb1"><div class="t">University</div><div class="v">Asst. Professor</div></div>
+        <div class="fbadge fb2"><div class="t">Education</div><div class="v">Master's — United Kingdom</div></div>
+        <div class="fbadge fb3"><div class="t">Podcast</div><div class="v">Student vs Teacher</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about">
+  <span class="eyebrow reveal">The Journey</span>
+  <h2 class="section-title reveal">From a classroom of 50<br />to a community of thousands</h2>
+  <p class="section-sub reveal">Standing in front of a class and passing on what life taught me — there is nothing more fulfilling. Here's how I got here.</p>
+  <div class="wrap">
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <span class="when">The Foundation</span>
+        <h3>Master's Degree — England 🇬🇧</h3>
+        <p>Completed higher education in the UK, learning that the world rewards skills and mindset — not just certificates.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">The Search</span>
+        <h3>Tried Many Professions</h3>
+        <p>Explored different careers before finding the calling. Every "wrong" job taught a lesson no classroom could.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">The Calling</span>
+        <h3>Teaching & Academia</h3>
+        <p>Became an Assistant Professor — and discovered that students needed guidance for <em>life</em> far more than for exams.</p>
+      </div>
+      <div class="tl-item">
+        <span class="when">Today</span>
+        <h3>Life Coaching, At Scale</h3>
+        <p>Sharing daily guidance on careers, mindset, relationships and parenting across YouTube, TikTok, Instagram and Facebook.</p>
+      </div>
+    </div>
+    <div class="belief reveal">
+      <blockquote>"Formal education teaches you how to pass exams. Nobody teaches you how to pass <em>life</em>. That is the gap I exist to fill."</blockquote>
+      <div class="who">— Aziz Ahmed Chaudhry</div>
+      <div style="margin-top:26px;display:grid;gap:12px">
+        <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800">R</div><div><div class="t">Role</div><div class="v">Assistant Professor & Life Coach</div></div></div>
+        <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800">L</div><div><div class="t">Languages</div><div class="v">Urdu · English</div></div></div>
+        <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800">M</div><div><div class="t">Mission</div><div class="v">Practical guidance for real life</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COACHING AREAS ================= -->
+<section id="coaching">
+  <span class="eyebrow reveal">What I Coach</span>
+  <h2 class="section-title reveal">Six areas. One goal:<br />a clearer, stronger you.</h2>
+  <p class="section-sub reveal">Every session is practical — no vague motivation, just tools you can use the same day.</p>
+  <div class="grid">
+    <div class="card reveal"><div class="area-icon">I</div><h3>Career & Degree Counselling</h3><p>Choosing a degree or switching careers? We map your strengths, interests and market reality before you commit years of your life.</p></div>
+    <div class="card reveal"><div class="area-icon">II</div><h3>Student Motivation</h3><p>Why students lose interest in studies — and the proven techniques to rebuild focus, discipline and genuine curiosity.</p></div>
+    <div class="card reveal"><div class="area-icon">III</div><h3>Mindset & Growth</h3><p>Turning "I'm not smart enough" into "not yet". Confidence, resilience, and habits that compound over years.</p></div>
+    <div class="card reveal"><div class="area-icon">IV</div><h3>Emotions & Relationships</h3><p>Handling friendships, conflict, heartbreak and family expectations — the syllabus nobody hands you.</p></div>
+    <div class="card reveal"><div class="area-icon">V</div><h3>Parenting Guidance</h3><p>Helping parents motivate — not pressure — their children. Bridging the gap between two generations.</p></div>
+    <div class="card reveal"><div class="area-icon">VI</div><h3>Study Skills</h3><p>Active recall, exam strategy, procrastination fixes — study smarter with methods that actually survive exam season.</p></div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="quiz">
+  <span class="eyebrow reveal">Interactive</span>
+  <h2 class="section-title reveal">The Degree Clarity Quiz</h2>
+  <p class="section-sub reveal">Thinking about a degree or career? Answer 5 honest questions and see how clear you really are. Takes 60 seconds.</p>
+  <div class="quiz-box reveal">
+    <div class="quiz-progress"><b id="quizBar"></b></div>
+
+    <div class="q-step active" data-step="0">
+      <div class="q-num">Question 1 / 5</div>
+      <h3>Who is really choosing this degree?</h3>
+      <div class="q-opts">
+        <button class="q-opt" data-score="2">Me — I researched it myself</button>
+        <button class="q-opt" data-score="1">Mostly me, but family influenced it</button>
+        <button class="q-opt" data-score="0">Honestly… my parents / society chose it</button>
+      </div>
+    </div>
+
+    <div class="q-step" data-step="1">
+      <div class="q-num">Question 2 / 5</div>
+      <h3>Do you know what a normal <em>Tuesday</em> looks like in this career?</h3>
+      <div class="q-opts">
+        <button class="q-opt" data-score="2">Yes — I've talked to people in the field</button>
+        <button class="q-opt" data-score="1">I have a rough idea from videos</button>
+        <button class="q-opt" data-score="0">No, I only know the job title</button>
+      </div>
+    </div>
+
+    <div class="q-step" data-step="2">
+      <div class="q-num">Question 3 / 5</div>
+      <h3>If money was equal in every career, would you still pick this one?</h3>
+      <div class="q-opts">
+        <button class="q-opt" data-score="2">Yes, without hesitation</button>
+        <button class="q-opt" data-score="1">Maybe — I'd have to think</button>
+        <button class="q-opt" data-score="0">No, I'm choosing it mainly for money / status</button>
+      </div>
+    </div>
+
+    <div class="q-step" data-step="3">
+      <div class="q-num">Question 4 / 5</div>
+      <h3>Are you curious about this field outside class hours?</h3>
+      <div class="q-opts">
+        <button class="q-opt" data-score="2">Yes — I watch / read about it for fun</button>
+        <button class="q-opt" data-score="1">Sometimes, when something interesting appears</button>
+        <button class="q-opt" data-score="0">Never — I only study when I must</button>
+      </div>
+    </div>
+
+    <div class="q-step" data-step="4">
+      <div class="q-num">Question 5 / 5</div>
+      <h3>If this field changes completely in 10 years, will you enjoy relearning it?</h3>
+      <div class="q-opts">
+        <button class="q-opt" data-score="2">Yes — learning it is the fun part</button>
+        <button class="q-opt" data-score="1">I'd manage, but reluctantly</button>
+        <button class="q-opt" data-score="0">That thought scares me</button>
+      </div>
+    </div>
+
+    <div class="q-result" id="quizResult">
+      <div class="q-score" id="quizScore">0/10</div>
+      <div class="q-verdict" id="quizVerdict"></div>
+      <p class="q-advice" id="quizAdvice"></p>
+      <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap">
+        <a class="btn btn-primary" href="#contact">Discuss My Result with Aziz</a>
+        <button class="btn btn-ghost" onclick="resetQuiz()">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= DAILY DOSE ================= -->
+<section id="daily">
+  <span class="eyebrow reveal" style="justify-content:center">Daily Dose</span>
+  <h2 class="section-title reveal">One thought to carry today</h2>
+  <div class="quote-stage reveal">
+    <span class="qmark">"</span>
+    <div id="quoteText">Motivation gets you started. Discipline keeps you going — and discipline is simply self-respect in action.</div>
+    <div id="quoteUrdu" class="urdu">نظم و ضبط دراصل اپنی ذات کی عزت ہے</div>
+    <div id="quoteTag">— Mindset</div>
+    <div style="margin-top:30px">
+      <button class="btn btn-primary" onclick="newQuote()">Another Thought</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTENT HUB ================= -->
+<section id="hub">
+  <span class="eyebrow reveal">Content Hub</span>
+  <h2 class="section-title reveal">Learn free, every single day</h2>
+  <p class="section-sub reveal">Daily guidance across four platforms — pick where you like to watch.</p>
+  <div class="tabs reveal">
+    <button class="tab active" data-pane="yt">YouTube</button>
+    <button class="tab" data-pane="tt">TikTok</button>
+    <button class="tab" data-pane="ig">Instagram</button>
+    <button class="tab" data-pane="pod">Podcast</button>
+  </div>
+
+  <div class="hub-pane active" id="pane-yt">
+    <a class="hub-card reveal" href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener"><span class="plat">YouTube · Series</span><h4>How to Choose Your Degree</h4><p>The complete framework for picking a degree you won't regret — before you sign four years away.</p><span class="go">Watch on YouTube →</span></a>
+    <a class="hub-card reveal" href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener"><span class="plat">YouTube · Series</span><h4>How to Motivate Students</h4><p>For students, teachers and parents — why motivation dies and how to bring it back for good.</p><span class="go">Watch on YouTube →</span></a>
+    <a class="hub-card reveal" href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener"><span class="plat">YouTube · Life Tips</span><h4>Life Skills They Never Taught</h4><p>Emotions, relationships, friendships and everyday problems — practical answers in Urdu.</p><span class="go">Watch on YouTube →</span></a>
+  </div>
+
+  <div class="hub-pane" id="pane-tt">
+    <a class="hub-card" href="https://www.tiktok.com/@lifecoachazizchaudhry" target="_blank" rel="noopener"><span class="plat">TikTok · Shorts</span><h4>60-Second Career Guidance</h4><p>Quick, direct answers to the questions every student is afraid to ask out loud.</p><span class="go">Follow on TikTok →</span></a>
+    <a class="hub-card" href="https://www.tiktok.com/@lifecoachazizchaudhry" target="_blank" rel="noopener"><span class="plat">TikTok · Shorts</span><h4>Mindset Reset</h4><p>Daily mindset shifts to fight comparison, fear of failure and exam-season panic.</p><span class="go">Follow on TikTok →</span></a>
+    <a class="hub-card" href="https://www.tiktok.com/@lifecoachazizchaudhry" target="_blank" rel="noopener"><span class="plat">TikTok · Shorts</span><h4>Parenting in 1 Minute</h4><p>Short clips helping parents understand — not pressure — their children.</p><span class="go">Follow on TikTok →</span></a>
+  </div>
+
+  <div class="hub-pane" id="pane-ig">
+    <a class="hub-card" href="https://www.instagram.com/aziz.ahmed.chaudhry?igsh=MTY5Y2xhbmR2Z3dtYw==" target="_blank" rel="noopener"><span class="plat">Instagram · Reels</span><h4>Student Motivation Reels</h4><p>Bite-size motivation and study wisdom, delivered daily to your feed.</p><span class="go">Follow on Instagram →</span></a>
+    <a class="hub-card" href="https://www.instagram.com/aziz.ahmed.chaudhry?igsh=MTY5Y2xhbmR2Z3dtYw==" target="_blank" rel="noopener"><span class="plat">Instagram · Carousels</span><h4>Save-worthy Frameworks</h4><p>Swipeable guides: questions before choosing a career, study methods, habit systems.</p><span class="go">Follow on Instagram →</span></a>
+    <a class="hub-card" href="https://www.facebook.com/azizahmedchaudhry/" target="_blank" rel="noopener"><span class="plat">Facebook · Community</span><h4>Family & Community Page</h4><p>Longer discussions on parenting, education and family life — share with your elders.</p><span class="go">Join on Facebook →</span></a>
+  </div>
+
+  <div class="hub-pane" id="pane-pod">
+    <a class="hub-card" href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener"><span class="plat">Podcast · Flagship</span><h4>Student vs. Teacher</h4><p>Honest conversations between both sides of the classroom — why students really lose interest in studies.</p><span class="go">Listen now →</span></a>
+    <a class="hub-card" href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener"><span class="plat">Podcast · Deep Dives</span><h4>Careers Uncut</h4><p>Long-form breakdowns of real career paths — the Tuesday reality, not the job title.</p><span class="go">Listen now →</span></a>
+    <a class="hub-card" href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener"><span class="plat">Podcast · Q&A</span><h4>Office Hours</h4><p>Answering real (anonymous) questions from students and parents, every episode.</p><span class="go">Listen now →</span></a>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="stories">
+  <span class="eyebrow reveal" style="justify-content:center;display:flex">Stories</span>
+  <h2 class="section-title reveal" style="text-align:center">Lives that changed direction</h2>
+  <p class="section-sub reveal" style="text-align:center;margin-left:auto;margin-right:auto">Real outcomes from mentorship — names kept private, results kept honest.</p>
+  <div class="slider reveal">
+    <div class="slide active">
+      <div class="stars-row">★★★★★</div>
+      <blockquote>"I was about to drop out in my second semester. One session changed how I saw my degree — I graduated last month, on the Dean's list."</blockquote>
+      <div class="who">University Student</div><div class="role">Career & Motivation Coaching</div>
+    </div>
+    <div class="slide">
+      <div class="stars-row">★★★★★</div>
+      <blockquote>"Sir Aziz didn't tell me which degree to pick. He taught me how to decide — and that skill has helped me in every decision since."</blockquote>
+      <div class="who">Intermediate Student</div><div class="role">Degree Counselling</div>
+    </div>
+    <div class="slide">
+      <div class="stars-row">★★★★★</div>
+      <blockquote>"As a father, I was pushing my son toward medicine. After the parenting sessions, we finally *talked*. He's now thriving in computer science — and we're closer than ever."</blockquote>
+      <div class="who">Parent of a Student</div><div class="role">Parenting Guidance</div>
+    </div>
+    <div class="slide">
+      <div class="stars-row">★★★★★</div>
+      <blockquote>"His videos feel like a teacher, a father and a friend speaking at once. The mindset series pulled me out of my worst exam-season anxiety."</blockquote>
+      <div class="who">Online Follower</div><div class="role">YouTube & TikTok Community</div>
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq">
+  <span class="eyebrow reveal">FAQ</span>
+  <h2 class="section-title reveal">Questions, answered</h2>
+  <div class="reveal">
+    <div class="faq-item">
+      <button class="faq-q">Who are your sessions for?<span class="chev">＋</span></button>
+      <div class="faq-a"><p>Students choosing a degree or career, students who've lost motivation, young professionals feeling stuck, and parents who want to guide their children better. If life feels unclear, you're the right person.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Are sessions online or in person?<span class="chev">＋</span></button>
+      <div class="faq-a"><p>Both. Online sessions happen over video call from anywhere in the world; in-person availability depends on schedule in Islamabad. Use the booking form and mention your preference.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">In which language are sessions conducted?<span class="chev">＋</span></button>
+      <div class="faq-a"><p>Urdu, English, or a comfortable mix of both — whatever helps you express yourself honestly.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">Is this therapy or counselling?<span class="chev">＋</span></button>
+      <div class="faq-a"><p>No — this is life coaching and mentorship: practical guidance on careers, mindset, studies, relationships and parenting. For clinical mental-health concerns, a licensed therapist is the right professional, and I'll always say so honestly.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q">How do I invite you to speak at my school / university / event?<span class="chev">＋</span></button>
+      <div class="faq-a"><p>Use the contact form below and select "Speaking Invitation". Include the date, city, audience size and topic — you'll get a response within a few days.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <span class="eyebrow reveal">Book a One-on-One Session</span>
+  <h2 class="section-title reveal">Your first step starts here</h2>
+  <p class="section-sub reveal">Pick a session, choose a day and time, and send your request — you'll get a confirmation reply with the meeting link.</p>
+  <div class="wrap">
+    <form class="form reveal" id="bookForm">
+      <div><label>1 · Choose your session</label>
+        <div class="sess-grid" id="sessGrid">
+          <div class="sess-card sel" data-sess="Free Discovery Call (15 min)"><div class="nm">Free Discovery Call</div><div class="dur">15 min · Complimentary</div></div>
+          <div class="sess-card" data-sess="One-on-One Mentorship (60 min)"><div class="nm">One-on-One Mentorship</div><div class="dur">60 min · In depth</div></div>
+          <div class="sess-card" data-sess="Parent Guidance Session (45 min)"><div class="nm">Parent Guidance</div><div class="dur">45 min · For parents</div></div>
+        </div>
+      </div>
+      <div><label>2 · Pick a date</label><input type="date" id="fDate" required /></div>
+      <div><label>3 · Preferred time <span style="font-weight:400">(Pakistan time)</span></label>
+        <div class="slots" id="slots">
+          <button type="button" class="slot">10:00 AM</button>
+          <button type="button" class="slot">12:00 PM</button>
+          <button type="button" class="slot sel">03:00 PM</button>
+          <button type="button" class="slot">05:00 PM</button>
+          <button type="button" class="slot">08:00 PM</button>
+          <button type="button" class="slot">09:30 PM</button>
+        </div>
+      </div>
+      <div><label>4 · Your name</label><input type="text" id="fName" placeholder="Full name" required /></div>
+      <div><label>I am a…</label>
+        <select id="fWho">
+          <option>Student (School / College)</option>
+          <option>University Student</option>
+          <option>Parent</option>
+          <option>Young Professional</option>
+          <option>Institution / Event Organiser</option>
+        </select>
+      </div>
+      <div><label>I need help with…</label>
+        <select id="fTopic">
+          <option>Choosing a Degree / Career</option>
+          <option>Motivation & Study Habits</option>
+          <option>Mindset & Confidence</option>
+          <option>Emotions & Relationships</option>
+          <option>Parenting Guidance</option>
+          <option>Speaking Invitation</option>
+        </select>
+      </div>
+      <div><label>Anything I should know beforehand?</label><textarea id="fMsg" rows="3" placeholder="Tell me briefly what's on your mind…"></textarea></div>
+      <button class="btn btn-primary" type="submit" style="justify-content:center">Confirm Booking Request</button>
+      <div class="book-note" id="bookSummary">Free Discovery Call · 03:00 PM — pick a date to complete your request</div>
+    </form>
+    <div class="reveal">
+      <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">YT</div><div><div class="t">YouTube</div><div class="v"><a href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener">@azizahmedchaudhry</a></div></div></div>
+      <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">TT</div><div><div class="t">TikTok</div><div class="v"><a href="https://www.tiktok.com/@lifecoachazizchaudhry" target="_blank" rel="noopener">@lifecoachazizchaudhry</a></div></div></div>
+      <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">IG</div><div><div class="t">Instagram</div><div class="v"><a href="https://www.instagram.com/aziz.ahmed.chaudhry?igsh=MTY5Y2xhbmR2Z3dtYw==" target="_blank" rel="noopener">@aziz.ahmed.chaudhry</a></div></div></div>
+      <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">FB</div><div><div class="t">Facebook</div><div class="v"><a href="https://www.facebook.com/azizahmedchaudhry/" target="_blank" rel="noopener">/azizahmedchaudhry</a></div></div></div>
+      <div class="belief" style="margin-top:26px;padding:26px">
+        <blockquote style="font-size:1.1rem">"Every student who walked into my office thinking they were behind, walked out realising they were simply on a different page."</blockquote>
+        <div class="who">— Aziz</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="urdu">علم روشنی ہے — اور رہنمائی اس کا راستہ</div>
+  <div>© <span id="year"></span> Aziz Ahmed Chaudhry · Life Coach & Educationist · Built with intention.</div>
+</footer>
+
+<button id="toTop" aria-label="back to top">↑</button>
+
+<script>
+/* ---------- scroll progress + header + toTop ---------- */
+const bar=document.getElementById('scrollbar'),hdr=document.getElementById('header'),toTop=document.getElementById('toTop');
+addEventListener('scroll',()=>{
+  const h=document.documentElement, sc=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  bar.style.width=(sc*100)+'%';
+  hdr.classList.toggle('scrolled',h.scrollTop>40);
+  toTop.classList.toggle('show',h.scrollTop>700);
+});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+
+/* ---------- burger ---------- */
+const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
+burger.onclick=()=>navLinks.classList.toggle('open');
+navLinks.querySelectorAll('a').forEach(a=>a.onclick=()=>navLinks.classList.remove('open'));
+
+/* ---------- typing effect ---------- */
+const roles=['a Life Coach.','an Assistant Professor.','a Career Counsellor.','a Mentor for Students.','a Guide for Parents.'];
+const typeEl=document.getElementById('typeText');
+let ri=0,ci=0,del=false;
+(function type(){
+  const w=roles[ri];
+  typeEl.textContent=del?w.slice(0,ci--):w.slice(0,ci++);
+  if(!del&&ci>w.length+8)del=true;
+  else if(del&&ci<0){del=false;ri=(ri+1)%roles.length}
+  setTimeout(type,del?38:78);
+})();
+
+/* ---------- counters ---------- */
+const nums=document.querySelectorAll('[data-count]');
+const cObs=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  const el=e.target,end=+el.dataset.count,t0=performance.now();
+  (function tick(t){const p=Math.min((t-t0)/1600,1);el.textContent=Math.floor(end*(1-Math.pow(1-p,3))).toLocaleString()+(p===1&&end>=1000?'+':p===1?'+':'');if(p<1)requestAnimationFrame(tick)})(t0);
+  cObs.unobserve(el);
+}),{threshold:.6});
+nums.forEach(n=>cObs.observe(n));
+
+/* ---------- reveal on scroll ---------- */
+const rObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rObs.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>rObs.observe(el));
+
+/* ---------- quiz ---------- */
+let qStep=0,qScore=0;
+const steps=document.querySelectorAll('.q-step'),qBar=document.getElementById('quizBar');
+document.querySelectorAll('.q-opt').forEach(btn=>btn.onclick=()=>{
+  qScore+=+btn.dataset.score;qStep++;
+  qBar.style.width=(qStep/steps.length*100)+'%';
+  steps.forEach(s=>s.classList.remove('active'));
+  if(qStep<steps.length){steps[qStep].classList.add('active');}
+  else{
+    const r=document.getElementById('quizResult');
+    document.getElementById('quizScore').textContent=qScore+'/10';
+    let v,a;
+    if(qScore>=8){v='Crystal Clear';a='You know yourself and your field unusually well. Now focus on execution: skills, projects and people. A mentorship session can help you build a 12-month head-start plan.'}
+    else if(qScore>=5){v='Half Clear, Half Fog';a='You have real interest, but some choices are still borrowed from others. Before committing, do the "Tuesday Test" — talk to two people already in this field. Bring your answers to a session and we\'ll clear the fog together.'}
+    else{v='Time to Pause';a='Right now the direction belongs more to others than to you — and that\'s okay, most students start here. Do NOT panic-commit. This is exactly the conversation a counselling session is designed for.'}
+    document.getElementById('quizVerdict').textContent=v;
+    document.getElementById('quizAdvice').textContent=a;
+    r.classList.add('active');
+  }
+});
+function resetQuiz(){qStep=0;qScore=0;qBar.style.width='0';
+  document.getElementById('quizResult').classList.remove('active');
+  steps.forEach(s=>s.classList.remove('active'));steps[0].classList.add('active');}
+
+/* ---------- quotes ---------- */
+const quotes=[
+ {en:'Motivation gets you started. Discipline keeps you going — and discipline is simply self-respect in action.',ur:'نظم و ضبط دراصل اپنی ذات کی عزت ہے',tag:'Mindset'},
+ {en:'Do not choose a career for its title. Choose it for its Tuesday.',ur:'پیشہ اس کے نام سے نہیں، اس کے روزمرہ سے چنو',tag:'Career'},
+ {en:'You failed an exam, not your life.',ur:'تم امتحان میں ناکام ہوئے ہو، زندگی میں نہیں',tag:'Students'},
+ {en:'Your child does not need more pressure. They need more presence.',ur:'بچے کو دباؤ نہیں، آپ کا ساتھ چاہیے',tag:'Parenting'},
+ {en:'Comparison steals the energy you were supposed to spend on growth.',ur:'موازنہ وہ طاقت چرا لیتا ہے جو ترقی کے لیے تھی',tag:'Mindset'},
+ {en:'The student who asks questions learns twice as fast as the one afraid to look foolish.',ur:'سوال کرنے والا طالبعلم دگنی رفتار سے سیکھتا ہے',tag:'Learning'},
+ {en:'A degree opens the door. Your skills decide how far you walk through it.',ur:'ڈگری دروازہ کھولتی ہے، ہنر منزل تک لے جاتا ہے',tag:'Career'},
+ {en:'You are not behind. You are on a different page of your own book.',ur:'تم پیچھے نہیں ہو، اپنی کتاب کے مختلف صفحے پر ہو',tag:'Growth'}
+];
+let qi=0;
+function newQuote(){
+  qi=(qi+1)%quotes.length;
+  const t=document.getElementById('quoteText'),u=document.getElementById('quoteUrdu'),g=document.getElementById('quoteTag');
+  t.style.opacity=0;u.style.opacity=0;
+  setTimeout(()=>{t.textContent=quotes[qi].en;u.textContent=quotes[qi].ur;g.textContent='— '+quotes[qi].tag;t.style.opacity=1;u.style.opacity=1},280);
+}
+
+/* ---------- content hub tabs ---------- */
+document.querySelectorAll('.tab').forEach(tb=>tb.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.hub-pane').forEach(p=>p.classList.remove('active'));
+  tb.classList.add('active');
+  document.getElementById('pane-'+tb.dataset.pane).classList.add('active');
+});
+
+/* ---------- testimonial slider ---------- */
+const slides=document.querySelectorAll('.slide'),dotsBox=document.getElementById('dots');
+let si=0,timer;
+slides.forEach((_,i)=>{const d=document.createElement('button');d.className='dot'+(i?'':' active');d.onclick=()=>go(i);dotsBox.appendChild(d)});
+const dots=dotsBox.querySelectorAll('.dot');
+function go(i){si=i;slides.forEach((s,j)=>s.classList.toggle('active',j===i));dots.forEach((d,j)=>d.classList.toggle('active',j===i));restart()}
+function restart(){clearInterval(timer);timer=setInterval(()=>go((si+1)%slides.length),6000)}
+restart();
+
+/* ---------- faq accordion ---------- */
+document.querySelectorAll('.faq-q').forEach(q=>q.onclick=()=>{
+  const item=q.parentElement,a=item.querySelector('.faq-a'),open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(f=>{f.classList.remove('open');f.querySelector('.faq-a').style.maxHeight=null});
+  if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}
+});
+
+/* ---------- external links: force open in new tab/browser ---------- */
+document.querySelectorAll('a[target="_blank"]').forEach(a=>{
+  a.addEventListener('click',e=>{e.preventDefault();window.open(a.href,'_blank','noopener')});
+});
+
+/* ---------- booking: session type + time slots + summary ---------- */
+const fDate=document.getElementById('fDate');
+fDate.min=new Date().toISOString().split('T')[0];
+let sessSel='Free Discovery Call (15 min)',slotSel='03:00 PM';
+function updSummary(){
+  const d=fDate.value?new Date(fDate.value+'T00:00').toDateString():'pick a date to complete your request';
+  document.getElementById('bookSummary').textContent=`${sessSel} · ${slotSel} — ${d}`;
+}
+document.querySelectorAll('.sess-card').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('.sess-card').forEach(x=>x.classList.remove('sel'));
+  c.classList.add('sel');sessSel=c.dataset.sess;updSummary();
+});
+document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{
+  document.querySelectorAll('.slot').forEach(x=>x.classList.remove('sel'));
+  s.classList.add('sel');slotSel=s.textContent;updSummary();
+});
+fDate.onchange=updSummary;
+
+/* ---------- booking form → email request ---------- */
+document.getElementById('bookForm').onsubmit=e=>{
+  e.preventDefault();
+  const n=document.getElementById('fName').value.trim(),
+        w=document.getElementById('fWho').value,
+        t=document.getElementById('fTopic').value,
+        m=document.getElementById('fMsg').value.trim(),
+        d=fDate.value?new Date(fDate.value+'T00:00').toDateString():'(no date selected)';
+  const body=encodeURIComponent(
+`Assalam-o-Alaikum Sir Aziz,
+
+I would like to book a one-on-one session.
+
+• Session: ${sessSel}
+• Date: ${d}
+• Preferred time: ${slotSel} (Pakistan time)
+
+• Name: ${n}
+• I am a: ${w}
+• Topic: ${t}
+
+${m?'A little about my situation:\n'+m+'\n\n':''}Please confirm my booking and share the meeting link.
+
+JazakAllah.`);
+  window.open(`mailto:contact@azizahmedchaudhry.com?subject=${encodeURIComponent('Booking Request — '+sessSel+' — '+n)}&body=${body}`,'_self');
+  document.getElementById('bookSummary').textContent='Request prepared — send the email that just opened and you will receive a confirmation reply.';
+};
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
