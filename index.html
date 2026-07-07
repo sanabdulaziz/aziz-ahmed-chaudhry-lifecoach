@@ -53,6 +53,10 @@
   .nav-links a:hover{color:var(--text)}
   .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:.25s}
   .nav-links a:hover::after{width:100%}
+  .nav-socials{display:flex;gap:8px;align-items:center}
+  .nav-socials a{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-family:'Playfair Display',serif;font-weight:800;font-size:.72rem;color:var(--gold);background:rgba(217,165,58,.1);border:1px solid rgba(217,165,58,.3);transition:.25s}
+  .nav-socials a:hover{background:var(--gold);color:var(--ink);transform:translateY(-2px)}
+  .nav-socials a::after{display:none}
   .btn{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:.92rem;padding:12px 22px;border-radius:50px;cursor:pointer;border:none;transition:.25s;white-space:nowrap;font-family:inherit}
   .btn-primary{background:linear-gradient(135deg,var(--gold),#e09b0f);color:var(--ink);box-shadow:0 8px 24px rgba(240,180,41,.28)}
   .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 34px rgba(240,180,41,.45)}
@@ -218,6 +222,7 @@
   #toTop.show{opacity:1;pointer-events:auto}
 
   /* ---------- responsive ---------- */
+  @media(max-width:1100px) and (min-width:641px){.nav-socials{display:none}}
   @media(max-width:940px){
     .hero-inner,#about .wrap,#contact .wrap{grid-template-columns:1fr}
     .hero-visual{order:-1}
@@ -253,6 +258,13 @@
       <a href="#hub">Content</a>
       <a href="#stories">Stories</a>
       <a href="#faq">FAQ</a>
+      <div class="nav-socials">
+        <a href="https://wa.me/923338503555?text=Assalam-o-Alaikum%20Sir%20Aziz%2C%20I%20want%20to%20book%20a%20session." target="_blank" rel="noopener" title="WhatsApp" aria-label="WhatsApp">WA</a>
+        <a href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube">YT</a>
+        <a href="https://www.tiktok.com/@lifecoachazizchaudhry" target="_blank" rel="noopener" title="TikTok" aria-label="TikTok">TT</a>
+        <a href="https://www.instagram.com/aziz.ahmed.chaudhry?igsh=MTY5Y2xhbmR2Z3dtYw==" target="_blank" rel="noopener" title="Instagram" aria-label="Instagram">IG</a>
+        <a href="https://www.facebook.com/azizahmedchaudhry/" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook">FB</a>
+      </div>
       <a href="#contact" class="btn btn-primary" style="padding:10px 20px">Book a Session</a>
     </div>
     <button class="burger" id="burger" aria-label="menu"><span></span><span></span><span></span></button>
@@ -581,7 +593,7 @@
       <div class="book-note" id="bookSummary">Free Discovery Call · 03:00 PM — pick a date to complete your request</div>
     </form>
     <div class="reveal">
-      <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">WA</div><div><div class="t">WhatsApp</div><div class="v"><a href="https://wa.me/923338503555?text=Assalam-o-Alaikum%20Sir%20Aziz%2C%20I%20want%20to%20book%20a%20session." target="_blank" rel="noopener">0333 8503555</a></div></div></div>
+      <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">WA</div><div><div class="t">WhatsApp</div><div class="v"><a href="https://wa.me/923338503555?text=Assalam-o-Alaikum%20Sir%20Aziz%2C%20I%20want%20to%20book%20a%20session." target="_blank" rel="noopener">Message on WhatsApp →</a></div></div></div>
       <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">YT</div><div><div class="t">YouTube</div><div class="v"><a href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener">@azizahmedchaudhry</a></div></div></div>
       <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">TT</div><div><div class="t">TikTok</div><div class="v"><a href="https://www.tiktok.com/@lifecoachazizchaudhry" target="_blank" rel="noopener">@lifecoachazizchaudhry</a></div></div></div>
       <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">IG</div><div><div class="t">Instagram</div><div class="v"><a href="https://www.instagram.com/aziz.ahmed.chaudhry?igsh=MTY5Y2xhbmR2Z3dtYw==" target="_blank" rel="noopener">@aziz.ahmed.chaudhry</a></div></div></div>
