@@ -535,7 +535,7 @@
 <section id="contact">
   <span class="eyebrow reveal">Book a One-on-One Session</span>
   <h2 class="section-title reveal">Your first step starts here</h2>
-  <p class="section-sub reveal">Pick a session, choose a day and time, and send your request — you'll get a confirmation reply with the meeting link.</p>
+  <p class="section-sub reveal">Pick a session, choose a day and time, and confirm — your request opens in WhatsApp, ready to send. You'll get your confirmation and meeting link right there in the chat.</p>
   <div class="wrap">
     <form class="form reveal" id="bookForm">
       <div><label>1 · Choose your session</label>
@@ -577,10 +577,11 @@
         </select>
       </div>
       <div><label>Anything I should know beforehand?</label><textarea id="fMsg" rows="3" placeholder="Tell me briefly what's on your mind…"></textarea></div>
-      <button class="btn btn-primary" type="submit" style="justify-content:center">Confirm Booking Request</button>
+      <button class="btn btn-primary" type="submit" style="justify-content:center">Confirm Booking on WhatsApp</button>
       <div class="book-note" id="bookSummary">Free Discovery Call · 03:00 PM — pick a date to complete your request</div>
     </form>
     <div class="reveal">
+      <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">WA</div><div><div class="t">WhatsApp</div><div class="v"><a href="https://wa.me/923338503555?text=Assalam-o-Alaikum%20Sir%20Aziz%2C%20I%20want%20to%20book%20a%20session." target="_blank" rel="noopener">0333 8503555</a></div></div></div>
       <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">YT</div><div><div class="t">YouTube</div><div class="v"><a href="https://www.youtube.com/channel/UCBxT3rgGV7SkZo50uXIM9qw" target="_blank" rel="noopener">@azizahmedchaudhry</a></div></div></div>
       <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">TT</div><div><div class="t">TikTok</div><div class="v"><a href="https://www.tiktok.com/@lifecoachazizchaudhry" target="_blank" rel="noopener">@lifecoachazizchaudhry</a></div></div></div>
       <div class="contact-card"><div class="ic serif" style="color:var(--gold);font-weight:800;font-size:.9rem">IG</div><div><div class="t">Instagram</div><div class="v"><a href="https://www.instagram.com/aziz.ahmed.chaudhry?igsh=MTY5Y2xhbmR2Z3dtYw==" target="_blank" rel="noopener">@aziz.ahmed.chaudhry</a></div></div></div>
@@ -732,7 +733,8 @@ document.querySelectorAll('.slot').forEach(s=>s.onclick=()=>{
 });
 fDate.onchange=updSummary;
 
-/* ---------- booking form → email request ---------- */
+/* ---------- booking form → WhatsApp request ---------- */
+const WA_NUMBER='923338503555';
 document.getElementById('bookForm').onsubmit=e=>{
   e.preventDefault();
   const n=document.getElementById('fName').value.trim(),
@@ -740,7 +742,7 @@ document.getElementById('bookForm').onsubmit=e=>{
         t=document.getElementById('fTopic').value,
         m=document.getElementById('fMsg').value.trim(),
         d=fDate.value?new Date(fDate.value+'T00:00').toDateString():'(no date selected)';
-  const body=encodeURIComponent(
+  const msg=
 `Assalam-o-Alaikum Sir Aziz,
 
 I would like to book a one-on-one session.
@@ -753,11 +755,11 @@ I would like to book a one-on-one session.
 • I am a: ${w}
 • Topic: ${t}
 
-${m?'A little about my situation:\n'+m+'\n\n':''}Please confirm my booking and share the meeting link.
+${m?'A little about my situation:\n'+m+'\n\n':''}Please confirm my booking and share the meeting link. I can share the payment receipt here once confirmed.
 
-JazakAllah.`);
-  window.open(`mailto:contact@azizahmedchaudhry.com?subject=${encodeURIComponent('Booking Request — '+sessSel+' — '+n)}&body=${body}`,'_self');
-  document.getElementById('bookSummary').textContent='Request prepared — send the email that just opened and you will receive a confirmation reply.';
+JazakAllah.`;
+  window.open('https://wa.me/'+WA_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener');
+  document.getElementById('bookSummary').textContent='WhatsApp opened with your request — just press Send. You will receive your confirmation there.';
 };
 
 document.getElementById('year').textContent=new Date().getFullYear();
